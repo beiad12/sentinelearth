@@ -21,6 +21,15 @@ never claims to forecast an earthquake before it occurs.
 
 ## Quick start (local, Docker)
 
+**Windows:** requires [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+to be installed and running, then just double-click:
+
+- `install.bat` - creates `backend\.env` and builds the containers (first time only)
+- `run.bat` - starts everything (backend, admin dashboard, Postgres, Redis)
+- `stop.bat` - stops it
+
+**macOS/Linux:**
+
 ```bash
 cp backend/.env.example backend/.env
 # fill in at least one of: nothing required to boot (USGS/EMSC/GDACS/NWS need no key),
