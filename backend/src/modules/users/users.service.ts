@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { DisasterType } from '../../common/enums/disaster-type.enum';
 import { User } from './entities/user.entity';
 import { UpdateUserDto } from './dto/update-user.dto';
 
@@ -36,20 +37,25 @@ export class UsersService {
     return this.repo.save(user);
   }
 
-  /** Users subscribed to a disaster type and with a known last location - candidates for proximity alert matching. */
+  /**
+   * Users subscribed to a disaster type and with a known last location - candidates for
+   * proximity alert matching. The subscribedDisasterTypes membership check happens in JS
+   * (not SQL) deliberately: it's a `simple-array` column, and there's no array/string
+   * function shared by both Postgres and SQLite (desktop mode) to express it portably.
+   */
   async findAlertCandidates(disasterType: string): Promise<User[]> {
-    return this.repo
+    const withLocation = await this.repo
       .createQueryBuilder('user')
       .where('user.notificationsEnabled = true')
       .andWhere('user.lastLat IS NOT NULL')
       .andWhere('user.lastLng IS NOT NULL')
-      .andWhere(
-        ":type = ANY(string_to_array(user.subscribedDisasterTypes, ',')) OR user.subscribedDisasterTypes = ''",
-        {
-          type: disasterType,
-        },
-      )
       .getMany();
+
+    return withLocation.filter(
+      (user) =>
+        user.subscribedDisasterTypes.length === 0 ||
+        user.subscribedDisasterTypes.includes(disasterType as DisasterType),
+    );
   }
 
   async count(): Promise<number> {

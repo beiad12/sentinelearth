@@ -20,6 +20,34 @@ exactly what was checked and how, so nothing here is taken on faith.
   multi-stage and reference only dependencies that are actually declared in their
   respective `package.json` - not test-built here (no Docker daemon in this
   environment), but the underlying `npm run build` each one calls is verified above.
+- **SQLite/desktop mode** (`DB_TYPE=sqlite`, what `desktop/` uses): actually booted the
+  compiled backend against a real `better-sqlite3` file and exercised it end-to-end over
+  HTTP - register, login, `GET /users/me`, create/list a favorite location - all correct,
+  including exact float round-tripping for lat/lng. Also directly verified
+  `Repository.upsert()` with `conflictPaths` (the disaster-ingestion dedup mechanism)
+  against sqlite: a second upsert with the same key updated the existing row rather than
+  duplicating it, and nested JSON metadata round-tripped correctly. Getting there required
+  fixing several real cross-driver bugs the sqlite path doesn't share with Postgres -
+  `enum` columns aren't supported by `better-sqlite3` (switched to `varchar`), a bare
+  `number`/`Date | null` TypeScript union erases to `Object` in reflection metadata so
+  TypeORM can't infer a column type (needed explicit `type: 'real'`/`'datetime'` -
+  verified empirically to be accepted by both the postgres and better-sqlite3 drivers,
+  not guessed), `jsonb` is postgres-only (switched to `simple-json`), and a raw
+  `string_to_array(...)::ANY(...)` Postgres SQL expression in the alert-matching query
+  (switched to filtering in application code, portable by construction). The 5 live
+  disaster-provider HTTP calls themselves got 403s in the sandbox this was built in (its
+  outbound network proxy doesn't allowlist those domains) - that's an environment
+  restriction, not a code issue, and those providers already have dedicated unit tests
+  with mocked responses (see above).
+- **Electron desktop wrapper (`desktop/`)**: `main.js` was syntax-checked and its logic
+  (fork the backend as a plain-Node child process, poll `/health`, then load the built
+  dashboard) reused the same health/API calls just verified above. **Not run as a real
+  GUI app** - this sandbox has no display and, separately, `npm install` here can't reach
+  Electron's binary download (blocked by the sandbox's outbound proxy, HTTP 403) to even
+  install it locally. `.github/workflows/desktop-ci.yml` builds and packages it for real
+  on a `windows-latest` GitHub Actions runner (normal internet access) and uploads the
+  installer as a workflow artifact - that CI run is this piece's first real end-to-end
+  check, not this environment.
 
 ## ⚠️ Written carefully, not compiler-verified
 

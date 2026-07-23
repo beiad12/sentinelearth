@@ -1,0 +1,40 @@
+{
+  "name": "sentinelearth-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SentinelEarth desktop control panel - wraps the backend + admin dashboard as a single Windows program, no Docker/Node install required for the end user.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^31.2.1",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.sentinelearth.desktop",
+    "productName": "SentinelEarth",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": ["main.js"],
+    "extraResources": [
+      { "from": "../backend/dist", "to": "backend/dist" },
+      { "from": "../backend/node_modules", "to": "backend/node_modules" },
+      { "from": "../backend/package.json", "to": "backend/package.json" },
+      { "from": "../admin-dashboard/dist", "to": "admin-dashboard/dist" }
+    ],
+    "win": {
+      "target": ["nsis", "portable"]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

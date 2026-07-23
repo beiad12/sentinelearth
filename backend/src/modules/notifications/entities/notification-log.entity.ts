@@ -17,7 +17,7 @@ export class NotificationLog {
   userId: string;
 
   @Index()
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   disasterId: string | null;
 
   @Column()
@@ -31,7 +31,9 @@ export class NotificationLog {
   critical: boolean;
 
   @Index()
-  @Column({ type: 'enum', enum: NotificationStatus, default: NotificationStatus.QUEUED })
+  // 'varchar' rather than a native 'enum' column - better-sqlite3 (desktop mode) has no
+  // enum type, and TypeScript already enforces valid values on every write path.
+  @Column({ type: 'varchar', default: NotificationStatus.QUEUED })
   status: NotificationStatus;
 
   @Column({ type: 'int', default: 0 })
@@ -40,12 +42,12 @@ export class NotificationLog {
   @Column({ type: 'text', nullable: true })
   lastError: string | null;
 
-  @Column({ type: 'timestamptz', nullable: true })
+  @Column({ type: 'datetime', nullable: true })
   sentAt: Date | null;
 
-  @CreateDateColumn({ type: 'timestamptz' })
+  @CreateDateColumn()
   createdAt: Date;
 
-  @UpdateDateColumn({ type: 'timestamptz' })
+  @UpdateDateColumn()
   updatedAt: Date;
 }

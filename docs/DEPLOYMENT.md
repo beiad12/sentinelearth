@@ -1,5 +1,13 @@
 # Deployment Guide
 
+## 0. Desktop app (no server, no Docker)
+
+For a single admin running the dashboard on their own PC, `desktop/` packages the
+backend (SQLite - no Postgres/Redis to run) and the dashboard into one Windows program.
+See [`../desktop/README.md`](../desktop/README.md). This is a different deployment shape
+from everything below - no shared server, one local user, one local database file - and
+isn't meant to scale past that.
+
 ## 1. Local development
 
 ```bash

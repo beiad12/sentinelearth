@@ -12,23 +12,29 @@ never claims to forecast an earthquake before it occurs.
 
 | Path | What it is | Stack |
 |---|---|---|
-| `backend/` | REST API: ingests the 5 disaster feeds, matches users to nearby hazards, dispatches push notifications, serves the mobile app + admin dashboard | NestJS, PostgreSQL (TypeORM), Redis, Firebase Admin |
+| `backend/` | REST API: ingests the 5 disaster feeds, matches users to nearby hazards, dispatches push notifications, serves the mobile app + admin dashboard | NestJS, TypeORM (PostgreSQL or SQLite), Redis (optional), Firebase Admin |
 | `mobile/` | The SentinelEarth app end users install | Flutter, Riverpod, Material 3 |
 | `admin-dashboard/` | Internal ops dashboard: active disasters, user stats, notification logs, system health | React, Vite, TypeScript |
+| `desktop/` | The admin dashboard + backend packaged as one Windows program - no Docker/Node install needed to run it | Electron |
 | `docs/` | Architecture, API reference, database schema, deployment guide | - |
 | `k8s/` | Kubernetes manifests for the backend + admin dashboard | - |
 | `.github/workflows/` | CI: lint/test/build for each app | GitHub Actions |
 
-## Quick start (local, Docker)
+## Quick start
 
-**Windows:** requires [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-to be installed and running, then just double-click:
+**Just want the admin dashboard running on your PC, no installs?** Build/download the
+Windows desktop app - see [`desktop/README.md`](./desktop/README.md). It bundles the
+backend (SQLite, no Postgres/Redis to install) and the dashboard into one `.exe`.
+
+**Docker (backend + dashboard + Postgres + Redis), Windows:** requires
+[Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running,
+then just double-click:
 
 - `install.bat` - creates `backend\.env` and builds the containers (first time only)
 - `run.bat` - starts everything (backend, admin dashboard, Postgres, Redis)
 - `stop.bat` - stops it
 
-**macOS/Linux:**
+**Docker, macOS/Linux:**
 
 ```bash
 cp backend/.env.example backend/.env

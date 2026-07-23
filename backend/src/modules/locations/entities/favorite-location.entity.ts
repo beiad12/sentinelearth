@@ -16,15 +16,15 @@ export class FavoriteLocation {
   @Column()
   label: string;
 
-  @Column({ type: 'double precision' })
+  @Column({ type: 'real' })
   lat: number;
 
-  @Column({ type: 'double precision' })
+  @Column({ type: 'real' })
   lng: number;
 
   @Column({ type: 'int', nullable: true })
   radiusKm: number | null;
 
-  @CreateDateColumn({ type: 'timestamptz' })
+  @CreateDateColumn()
   createdAt: Date;
 }

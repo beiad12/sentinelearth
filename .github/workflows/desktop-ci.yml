@@ -1,0 +1,51 @@
+name: Desktop (Windows) build
+
+on:
+  push:
+    branches: [main]
+    paths: ['backend/**', 'admin-dashboard/**', 'desktop/**', '.github/workflows/desktop-ci.yml']
+  pull_request:
+    paths: ['backend/**', 'admin-dashboard/**', 'desktop/**', '.github/workflows/desktop-ci.yml']
+  workflow_dispatch: {}
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install & build backend
+        working-directory: backend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install & build admin dashboard
+        working-directory: admin-dashboard
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install desktop dependencies (downloads Electron)
+        working-directory: desktop
+        run: npm install
+
+      - name: Build Windows installer + portable exe
+        working-directory: desktop
+        run: npm run dist
+        env:
+          # electron-builder publishes nowhere by default; this just silences a warning
+          # about missing GH_TOKEN when it detects a git repo but isn't asked to publish.
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - name: Upload installer artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sentinelearth-desktop-windows
+          path: |
+            desktop/release/*.exe
+          retention-days: 30

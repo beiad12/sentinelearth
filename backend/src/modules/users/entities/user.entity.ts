@@ -39,14 +39,16 @@ export class User {
   @Column({ type: 'varchar', nullable: true })
   displayName: string | null;
 
-  @Column({ type: 'enum', enum: AuthProvider, default: AuthProvider.ANONYMOUS })
+  // 'varchar' rather than a native 'enum' column - better-sqlite3 (desktop mode) has no
+  // enum type, and TypeScript already enforces valid values on every write path.
+  @Column({ type: 'varchar', default: AuthProvider.ANONYMOUS })
   authProvider: AuthProvider;
 
   @Index({ unique: true, where: '"providerSubject" IS NOT NULL' })
   @Column({ type: 'varchar', nullable: true })
   providerSubject: string | null;
 
-  @Column({ type: 'enum', enum: UserRole, default: UserRole.USER })
+  @Column({ type: 'varchar', default: UserRole.USER })
   role: UserRole;
 
   @Column({ type: 'varchar', nullable: true })
@@ -68,13 +70,18 @@ export class User {
   @Column({ type: 'varchar', default: 'system' })
   themePreference: 'light' | 'dark' | 'system';
 
-  @Column({ type: 'double precision', nullable: true })
+  // 'real'/'datetime' are the column types TypeORM accepts under both postgres and
+  // better-sqlite3 (verified empirically) - needed explicitly because a `| null` TS
+  // union type erases to `Object` in emitted reflection metadata, so TypeORM can't
+  // infer a type on its own here (and would otherwise default bare `number` to
+  // 'integer', silently truncating lat/lng decimals).
+  @Column({ type: 'real', nullable: true })
   lastLat: number | null;
 
-  @Column({ type: 'double precision', nullable: true })
+  @Column({ type: 'real', nullable: true })
   lastLng: number | null;
 
-  @Column({ type: 'timestamptz', nullable: true })
+  @Column({ type: 'datetime', nullable: true })
   lastLocationAt: Date | null;
 
   @Column({ type: 'simple-json', nullable: true })
@@ -83,9 +90,9 @@ export class User {
   @OneToMany(() => FavoriteLocation, (loc) => loc.user)
   favoriteLocations: FavoriteLocation[];
 
-  @CreateDateColumn({ type: 'timestamptz' })
+  @CreateDateColumn()
   createdAt: Date;
 
-  @UpdateDateColumn({ type: 'timestamptz' })
+  @UpdateDateColumn()
   updatedAt: Date;
 }

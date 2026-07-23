@@ -5,6 +5,10 @@ export default () => ({
   corsOrigins: (process.env.CORS_ORIGINS ?? '').split(',').filter(Boolean),
 
   database: {
+    // 'sqlite' needs nothing else installed - a single local file (DB_SQLITE_PATH).
+    // 'postgres' is the Docker/production path. Desktop mode (see desktop/) sets DB_TYPE=sqlite.
+    type: (process.env.DB_TYPE as 'postgres' | 'sqlite') ?? 'postgres',
+    sqlitePath: process.env.DB_SQLITE_PATH ?? 'sentinelearth.sqlite',
     host: process.env.DB_HOST ?? 'localhost',
     port: parseInt(process.env.DB_PORT ?? '5432', 10),
     username: process.env.DB_USERNAME ?? 'sentinelearth',
@@ -14,6 +18,8 @@ export default () => ({
   },
 
   redis: {
+    // Unset REDIS_HOST to run with an in-memory cache instead - no Redis to install/run.
+    enabled: Boolean(process.env.REDIS_HOST),
     host: process.env.REDIS_HOST ?? 'localhost',
     port: parseInt(process.env.REDIS_PORT ?? '6379', 10),
     password: process.env.REDIS_PASSWORD || undefined,
