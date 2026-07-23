@@ -11,6 +11,8 @@ on:
 jobs:
   build-windows:
     runs-on: windows-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -49,3 +51,20 @@ jobs:
           path: |
             desktop/release/*.exe
           retention-days: 30
+
+      # Also published as a plain GitHub Release asset (in addition to the workflow
+      # artifact above) - release assets are downloadable over a plain HTTPS URl with no
+      # GitHub login required, unlike Actions artifacts which need an authenticated
+      # browser session to download.
+      - name: Publish as a GitHub Release
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: desktop-latest
+          name: SentinelEarth Desktop (latest build)
+          body: Automatically built from ${{ github.sha }}. Unsigned Windows installer + portable exe.
+          prerelease: true
+          make_latest: false
+          files: desktop/release/*.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
