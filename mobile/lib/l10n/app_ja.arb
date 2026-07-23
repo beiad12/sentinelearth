@@ -1,0 +1,18 @@
+{
+  "@@locale": "ja",
+  "appTitle": "SentinelEarth",
+  "navDashboard": "ダッシュボード",
+  "navMap": "マップ",
+  "navAlerts": "アラート",
+  "navGuide": "ガイド",
+  "navSettings": "設定",
+  "sos": "SOS",
+  "signIn": "サインイン",
+  "signOut": "サインアウト",
+  "emergencyMode": "緊急モード",
+  "aiAssistant": "AIアシスタント",
+  "riskLow": "近くの危険度: 低",
+  "riskElevated": "近くの危険度: やや高い",
+  "riskHigh": "近くの危険度: 高い",
+  "riskSevere": "近くの危険度: 非常に高い"
+}

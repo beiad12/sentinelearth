@@ -1,0 +1,27 @@
+# Assumes an ingress-nginx controller and cert-manager ClusterIssuer named
+# "letsencrypt-prod" are already installed on the cluster.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sentinelearth
+  namespace: sentinelearth
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/ssl-redirect: 'true'
+spec:
+  tls:
+    - hosts: [api.sentinelearth.example.com, admin.sentinelearth.example.com]
+      secretName: sentinelearth-tls
+  rules:
+    - host: api.sentinelearth.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend: { service: { name: backend, port: { number: 80 } } }
+    - host: admin.sentinelearth.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend: { service: { name: admin-dashboard, port: { number: 80 } } }

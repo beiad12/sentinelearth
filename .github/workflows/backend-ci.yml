@@ -1,0 +1,70 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [main]
+    paths: ['backend/**', '.github/workflows/backend-ci.yml']
+  pull_request:
+    paths: ['backend/**', '.github/workflows/backend-ci.yml']
+
+defaults:
+  run:
+    working-directory: backend
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: sentinelearth
+          POSTGRES_PASSWORD: test_password
+          POSTGRES_DB: sentinelearth_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U sentinelearth"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint -- --max-warnings=0
+
+      - name: Type check
+        run: npx tsc --noEmit -p tsconfig.build.json
+
+      - name: Unit tests
+        run: npm test -- --ci
+
+      - name: e2e tests
+        run: npm run test:e2e -- --ci
+        env:
+          DB_HOST: localhost
+          DB_USERNAME: sentinelearth
+          DB_PASSWORD: test_password
+          DB_DATABASE: sentinelearth_test
+          REDIS_HOST: localhost
+
+      - name: Build
+        run: npm run build

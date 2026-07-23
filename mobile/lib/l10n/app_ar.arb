@@ -1,0 +1,18 @@
+{
+  "@@locale": "ar",
+  "appTitle": "سنتينل إيرث",
+  "navDashboard": "الرئيسية",
+  "navMap": "الخريطة",
+  "navAlerts": "التنبيهات",
+  "navGuide": "الدليل",
+  "navSettings": "الإعدادات",
+  "sos": "نجدة",
+  "signIn": "تسجيل الدخول",
+  "signOut": "تسجيل الخروج",
+  "emergencyMode": "وضع الطوارئ",
+  "aiAssistant": "المساعد الذكي",
+  "riskLow": "خطر منخفض بالقرب منك",
+  "riskElevated": "خطر مرتفع نسبيًا بالقرب منك",
+  "riskHigh": "خطر مرتفع بالقرب منك",
+  "riskSevere": "خطر شديد بالقرب منك"
+}

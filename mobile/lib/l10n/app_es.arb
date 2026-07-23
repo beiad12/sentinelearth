@@ -1,0 +1,18 @@
+{
+  "@@locale": "es",
+  "appTitle": "SentinelEarth",
+  "navDashboard": "Panel",
+  "navMap": "Mapa",
+  "navAlerts": "Alertas",
+  "navGuide": "Guía",
+  "navSettings": "Ajustes",
+  "sos": "SOS",
+  "signIn": "Iniciar sesión",
+  "signOut": "Cerrar sesión",
+  "emergencyMode": "Modo de emergencia",
+  "aiAssistant": "Asistente de IA",
+  "riskLow": "Riesgo bajo cerca de ti",
+  "riskElevated": "Riesgo elevado cerca de ti",
+  "riskHigh": "Riesgo alto cerca de ti",
+  "riskSevere": "Riesgo severo cerca de ti"
+}

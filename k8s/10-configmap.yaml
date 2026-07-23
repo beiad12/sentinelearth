@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+  namespace: sentinelearth
+data:
+  NODE_ENV: 'production'
+  PORT: '3000'
+  API_PREFIX: 'api/v1'
+  DB_HOST: 'postgres'
+  DB_PORT: '5432'
+  DB_DATABASE: 'sentinelearth'
+  DB_SSL: 'false'
+  REDIS_HOST: 'redis'
+  REDIS_PORT: '6379'
+  JWT_ACCESS_TTL: '900s'
+  JWT_REFRESH_TTL: '30d'
+  NWS_USER_AGENT: 'SentinelEarth (ops@yourteam.com)'
+  AI_MODEL: 'claude-sonnet-5'
+  THROTTLE_TTL: '60'
+  THROTTLE_LIMIT: '100'

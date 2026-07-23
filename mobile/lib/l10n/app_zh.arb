@@ -1,0 +1,18 @@
+{
+  "@@locale": "zh",
+  "appTitle": "SentinelEarth",
+  "navDashboard": "仪表盘",
+  "navMap": "地图",
+  "navAlerts": "警报",
+  "navGuide": "指南",
+  "navSettings": "设置",
+  "sos": "求救",
+  "signIn": "登录",
+  "signOut": "退出登录",
+  "emergencyMode": "紧急模式",
+  "aiAssistant": "AI 助手",
+  "riskLow": "附近风险：低",
+  "riskElevated": "附近风险：偏高",
+  "riskHigh": "附近风险：高",
+  "riskSevere": "附近风险：严重"
+}
